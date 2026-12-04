@@ -894,3 +894,20 @@ p + p { margin-top: 1em; }
   .sotw-gallery.landscape .shot { display: flex; flex-direction: column; min-height: 0; }
   .sotw-gallery.landscape .shot img { flex: 1 1 0; min-height: 0; height: auto; aspect-ratio: auto; object-fit: contain; }
 }
+
+/* movies in a scan of the month (images[n].video in scans.js) (20261204) */
+.shot.video { cursor: default; }
+.shot.video:hover { transform: none; }
+.shot.video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff; object-fit: contain; }
+.sotw-media .shot.big.video video { flex: 1; aspect-ratio: auto; height: 100%; min-height: 260px; max-height: 460px; }
+.sotw-gallery .shot.big.video video { aspect-ratio: 16 / 9; }
+@media (prefers-reduced-motion: reduce) { .shot.video video { animation: none; } }
+
+/* four settings tiles (e.g. with scan time AND projections) stay on one row: equal columns,
+   labels may wrap to two lines; two by two on phones (20261204) */
+.scan-settings:has(> div:nth-child(4)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.scan-settings:has(> div:nth-child(4)) div { padding: 8px 9px; display: flex; flex-direction: column; justify-content: space-between; }
+.scan-settings:has(> div:nth-child(4)) dt { font-size: .66rem; letter-spacing: .03em; line-height: 1.25; }
+@media (max-width: 600px) {
+  .scan-settings:has(> div:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

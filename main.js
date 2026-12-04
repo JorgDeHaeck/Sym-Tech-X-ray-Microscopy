@@ -29,6 +29,7 @@
 
     // translated image alt texts: data-alt-en / data-alt-vi
     document.querySelectorAll('[data-alt-en]').forEach(function (img) {
+      if (img.tagName === 'VIDEO') { img.setAttribute('aria-label', img.getAttribute('data-alt-' + lang) || ''); return; }
       img.alt = img.getAttribute('data-alt-' + lang) || img.alt;
     });
 
@@ -40,7 +41,7 @@
 
   /* Version tag of this site release. Change it (here AND in the ?v=... of style.css,
      main.js and scans.js in every .html page) each time a new version is published. */
-  var SITE_VERSION = '20261104';
+  var SITE_VERSION = '20261204';
 
   /* ---------- Header / footer partials ---------- */
   function loadPartial(id, file) {
@@ -112,6 +113,7 @@
 
     shots.forEach(function (s) {
       if (s.closest('a')) return;            // linked cards (home page) navigate instead
+      if (s.classList.contains('video')) return;   // movies play in place (20261204)
       s.setAttribute('tabindex', '0');
       function open() {
         var i = s.querySelector('img');
@@ -143,6 +145,12 @@
     return { en: (+p[2]) + ' ' + MONTHS_EN[+p[1] - 1].slice(0, 3) + ' ' + p[0], vi: p[2] + '/' + p[1] + '/' + p[0] };
   }
   function shot(img, extra) {
+    if (img.video) {                          // movie: plays muted in a loop; img.file is the poster (20261204)
+      return '<figure class="shot contain video ' + (extra || '') + '"><video src="Images/' + esc(img.video) + '" poster="Images/' + esc(img.file) +
+        '" autoplay muted loop playsinline controls preload="metadata" aria-label="' + esc(img.en) + '" data-alt-en="' + esc(img.en) + '" data-alt-vi="' + esc(img.vi) + '"></video>' +
+        (img.tag ? '<span class="tag">' + esc(img.tag) + '</span>' : '') +
+        '<figcaption>' + bi(img) + '</figcaption></figure>';
+    }
     return '<figure class="shot contain ' + (extra || '') + '"><img src="Images/' + esc(img.file) + '" alt="' + esc(img.en) +
       '" data-alt-en="' + esc(img.en) + '" data-alt-vi="' + esc(img.vi) + '" loading="lazy">' +
       (img.tag ? '<span class="tag">' + esc(img.tag) + '</span>' : '') +
@@ -256,6 +264,10 @@
     });
   }
 
+  function calmMovies() {                    // visitors who ask for less motion: movies wait for a click (20261204)
+    try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) { return; }
+    document.querySelectorAll('.shot.video video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
   function renderScans() {
     var list = window.SCANS;
     if (!list || !list.length) return;
@@ -395,6 +407,7 @@
 
   /* ---------- Start ---------- */
   renderScans();
+  calmMovies();
   initContactForm();
   applyLang(currentLang());
   Promise.all([loadPartial('header', 'header.html'), loadPartial('footer', 'footer.html')])

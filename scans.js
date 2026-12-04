@@ -18,6 +18,8 @@
       id, year, month, date, title, summary, story, use,
       settings, images — always both "en" and "vi".
       For a wide first image add  layout: 'landscape'.
+      For a movie as first image: { video: 'name.mp4', file: 'poster.jpg', ... }
+      (MP4, H.264, 1280 x 720, a few MB; it plays muted in a loop).
       The zoom explorer uses the first image, or  explore: {file,en,vi}
       if given; set  frameRatio: 'width / height'  of that image and,
       if it is not tall, exploreLayout: 'landscape' or 'square'.
@@ -33,6 +35,43 @@ window.SCAN_OPTIONS = {
 };
 
 window.SCANS = [
+
+  {
+    id: 'surprise-egg-assembly',
+    year: 2026,
+    month: 12,
+    date: '2026-10-04',
+    title: {
+      en: 'Built without opening: the toy inside a surprise egg',
+      vi: 'Lắp ráp mà không cần mở: món đồ chơi bên trong quả trứng bất ngờ'
+    },
+    summary: {
+      en: 'One scan of a sealed chocolate egg was enough to find the four plastic parts of the toy inside, turn each one into a 3D model and put them together on the computer. The toy turned out to be a small jet that launches a block from its nose. The egg was never opened.',
+      vi: 'Chỉ một lần quét quả trứng sô-cô-la còn nguyên đã đủ để tìm ra bốn chi tiết nhựa của món đồ chơi bên trong, chuyển từng chi tiết thành mô hình 3D và lắp ráp chúng trên máy tính. Món đồ chơi hóa ra là một chiếc máy bay phản lực nhỏ có thể bắn một khối ra từ mũi. Quả trứng chưa từng được mở.'
+    },
+    story: {
+      en: 'For December we went back to the chocolate surprise egg, and this time we went one step further. The scan of the sealed egg shows the chocolate shell, the plastic capsule and four loose plastic parts, packed tightly together. In the 3D reconstruction we separated the parts one by one and turned each of them into a 3D model. Then we put them together on the computer, the way you would by hand: pins into holes, flat faces against flat faces, until every part sat in its place. The result is a small jet: two body halves, a hinged nose and a block that is pushed out when the nose opens. The movie shows the whole route, from the closed egg through the virtual cuts to the assembled toy. The egg was never opened.',
+      vi: 'Trong tháng 12, chúng tôi quay lại với quả trứng sô-cô-la bất ngờ và lần này đi thêm một bước. Ảnh quét quả trứng còn nguyên cho thấy lớp vỏ sô-cô-la, viên nang nhựa và bốn chi tiết nhựa rời được xếp sát vào nhau. Trên ảnh tái tạo 3D, chúng tôi tách từng chi tiết và chuyển mỗi chi tiết thành một mô hình 3D. Sau đó chúng tôi lắp ráp chúng trên máy tính, giống như lắp bằng tay: chốt vào lỗ, mặt phẳng áp vào mặt phẳng, cho đến khi mọi chi tiết nằm đúng vị trí. Kết quả là một chiếc máy bay phản lực nhỏ: hai nửa thân, một mũi có bản lề và một khối bị đẩy ra khi mũi mở. Đoạn phim cho thấy toàn bộ quá trình, từ quả trứng còn nguyên qua các lát cắt ảo đến món đồ chơi đã lắp ráp. Quả trứng chưa từng được mở.'
+    },
+    use: {
+      en: 'Why it matters: scanning a part, separating it into its components and checking how they fit is everyday work in reverse engineering, in checking the fit of injection-moulded parts and in the failure analysis of mechanisms that cannot be taken apart without damage. A 3D X-ray microscope gives the complete geometry of every part in one scan, including the surfaces that are hidden once the product is assembled.',
+      vi: 'Ý nghĩa: quét một sản phẩm, tách thành các chi tiết và kiểm tra cách chúng lắp với nhau là công việc hằng ngày trong kỹ thuật đảo ngược, trong kiểm tra độ lắp ghép của chi tiết ép nhựa và trong phân tích hư hỏng của các cơ cấu không thể tháo rời mà không gây hư hại. Kính hiển vi X-quang 3D cho ra hình học đầy đủ của từng chi tiết chỉ trong một lần quét, kể cả những bề mặt bị che khuất khi sản phẩm đã được lắp ráp.'
+    },
+    settings: { kv: 50, watt: 25, projections: 1000, time: { en: '8 min', vi: '8 phút' } },   // Scan.ini: 50 kV, 500 µA, 1000 images at 2 fps
+    teaser: [                       // the two small images on the home page
+      { file: 'egg-toy-cut.jpg', tag: '3D', en: 'Virtual cut through the sealed egg', vi: 'Lát cắt ảo qua quả trứng còn nguyên' },
+      { file: 'egg-toy-assembled.jpg', tag: '3D', en: 'The four parts, assembled on the computer', vi: 'Bốn chi tiết, được lắp ráp trên máy tính' }
+    ],
+    images: [
+      { video: 'egg-toy-movie.mp4', file: 'egg-toy-movie.jpg', tag: '3D', en: 'Movie: from the sealed egg to the assembled toy', vi: 'Phim: từ quả trứng còn nguyên đến món đồ chơi đã lắp ráp' },
+      { file: 'egg-toy-closed.jpg', tag: '3D', en: 'The sealed egg as it went into the scanner', vi: 'Quả trứng còn nguyên khi đưa vào máy quét' },
+      { file: 'egg-toy-cut.jpg', tag: '3D', en: 'Virtual cut: the toy parts inside the capsule', vi: 'Lát cắt ảo: các chi tiết đồ chơi bên trong viên nang' },
+      { file: 'egg-toy-slice.jpg', en: 'Cross-section through the sealed egg: chocolate, capsule and the packed parts', vi: 'Mặt cắt ngang qua quả trứng còn nguyên: sô-cô-la, viên nang và các chi tiết xếp gọn' },
+      { file: 'egg-toy-found.jpg', tag: '3D', en: 'The four parts as found in the egg, each in its own colour', vi: 'Bốn chi tiết như khi tìm thấy trong trứng, mỗi chi tiết một màu' },
+      { file: 'egg-toy-assembled.jpg', tag: '3D', en: 'The same parts, assembled on the computer: a small jet', vi: 'Cũng các chi tiết đó, được lắp ráp trên máy tính: một chiếc máy bay phản lực nhỏ' },
+      { file: 'egg-toy-launch.jpg', tag: '3D', en: 'The nose opens and the block flies out', vi: 'Mũi mở ra và khối bay ra ngoài' }
+    ]
+  },
   {
     id: 'walnuts',
     year: 2026,
@@ -189,7 +228,7 @@ window.SCANS = [
     ]
   },
 
-  /* ----- Earlier scans (published as "scan of the week"; archive hidden for now) ----- */
+  /* ----- Earlier scans (published as "scan of the week"; not shown in the archive while monthlyOnly is true) ----- */
   {
     id: 'surprise-egg',
     week: 41,
